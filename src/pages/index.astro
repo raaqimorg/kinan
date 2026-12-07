@@ -1,0 +1,37 @@
+---
+import DecryptPanel from '../components/DecryptPanel.astro';
+import EncryptPanel from '../components/EncryptPanel.astro';
+import KeyPanel from '../components/KeyPanel.astro';
+import Lesson from '../components/Lesson.astro';
+import Page from '../layouts/Page.astro';
+---
+
+<Page
+  title="كنان: تعلم تشفير RSA"
+  description="ولد زوج مفاتيح RSA في متصفحك، ثم شفر رسالة بالمفتاح العام وفكها بالمفتاح الخاص"
+>
+  <main class="app">
+    <header class="masthead">
+      <h1>كنان</h1>
+      <p>تعلم تشفير RSA في متصفحك: مفتاح عام يقفل، ومفتاح خاص يفتح</p>
+      <a class="source" href="https://github.com/raaqimorg/kinan">
+        كنان (قتهب)
+      </a>
+    </header>
+    <div class="panels" data-app>
+      <KeyPanel />
+      <EncryptPanel />
+      <DecryptPanel />
+    </div>
+    <noscript>
+      <p class="status" data-tone="bad">
+        يحتاج كنان إلى جافاسكربت ليولد المفاتيح ويشفر
+      </p>
+    </noscript>
+    <Lesson />
+  </main>
+</Page>
+
+<script>
+  import '../scripts/app';
+</script>

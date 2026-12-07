@@ -1,0 +1,69 @@
+<section class="panel" aria-labelledby="keys-title">
+  <h2 id="keys-title">مفاتيحك</h2>
+  <p class="hint">
+    زوج من مفتاحين: العام تشاركه مع من يرسل إليك، والخاص تحتفظ به وحدك لتفك ما يصلك
+  </p>
+
+  <label class="field">
+    <span class="label">المفتاح المستخدم</span>
+    <select data-key-select></select>
+  </label>
+  <p class="facts" data-key-facts></p>
+
+  <div class="field">
+    <div class="field-head">
+      <label class="label" for="public-key">
+        المفتاح العام
+      </label>
+      <button type="button" class="quiet" data-copy="public-key">
+        انسخ
+      </button>
+    </div>
+    <textarea id="public-key" class="code" dir="ltr" rows="5" readonly data-public-key></textarea>
+  </div>
+
+  <div class="field">
+    <div class="field-head">
+      <label class="label" for="private-key">
+        المفتاح الخاص
+      </label>
+      <button type="button" class="quiet" data-copy="private-key">
+        انسخ
+      </button>
+    </div>
+    <textarea id="private-key" class="code" dir="ltr" rows="5" readonly data-private-key></textarea>
+    <p class="hint">من يملك هذا المفتاح يقرأ كل رسالة شفرت بمفتاحك العام، فلا تشاركه</p>
+  </div>
+
+  <div class="actions">
+    <button type="button" data-generate data-busy-disable>
+      ولد مفتاحا جديدا
+    </button>
+  </div>
+
+  <details class="paste">
+    <summary>أضف مفتاحا خاصا لديك</summary>
+    <form class="paste-form" data-paste-form>
+      <label class="field">
+        <span class="label">المفتاح الخاص بصيغة PEM</span>
+        <textarea
+          class="code"
+          dir="ltr"
+          rows="6"
+          spellcheck="false"
+          autocomplete="off"
+          placeholder="-----BEGIN PRIVATE KEY-----"
+          required
+          data-paste-field
+        ></textarea>
+      </label>
+      <div class="actions">
+        <button type="submit" data-busy-disable>
+          أضف المفتاح
+        </button>
+      </div>
+    </form>
+  </details>
+
+  <p class="status" role="status" data-key-status></p>
+</section>

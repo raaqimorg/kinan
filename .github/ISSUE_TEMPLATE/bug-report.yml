@@ -1,0 +1,33 @@
+name: Bug report
+description: The app shows or behaves wrong
+labels: ["🐛 bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a security vulnerability, see [SECURITY.md](https://github.com/raaqimorg/kinan/blob/main/.github/SECURITY.md).
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you expected, and what you saw instead. A screenshot or a screen recording helps.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Name the key, the message, and the button you used.
+      placeholder: |
+        1. Generate or paste a key
+        2. Encrypt or decrypt a message
+        3. See ...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Device and browser
+      placeholder: "iPhone 17, Safari"
+    validations:
+      required: true

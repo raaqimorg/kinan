@@ -1,0 +1,47 @@
+<section class="panel" aria-labelledby="encrypt-title">
+  <h2 id="encrypt-title">شفر رسالة</h2>
+  <p class="hint">يشفرها المفتاح العام، فلا يفكها إلا من يملك المفتاح الخاص</p>
+
+  <form data-encrypt-form>
+    <div class="field">
+      <div class="field-head">
+        <label class="label" for="message">
+          الرسالة
+        </label>
+        <span class="count" data-message-bytes></span>
+      </div>
+      <textarea id="message" rows="3" required data-message-field></textarea>
+    </div>
+    <div class="actions">
+      <button type="submit" data-busy-disable>
+        شفر بالمفتاح العام
+      </button>
+    </div>
+  </form>
+
+  <div class="field">
+    <div class="field-head">
+      <label class="label" for="ciphertext-output">
+        النص المشفر (Base64)
+      </label>
+      <button type="button" class="quiet" data-copy="ciphertext-output">
+        انسخ
+      </button>
+    </div>
+    <textarea
+      id="ciphertext-output"
+      class="code"
+      dir="ltr"
+      rows="5"
+      readonly
+      data-ciphertext-output
+    ></textarea>
+  </div>
+  <div class="actions">
+    <button type="button" class="quiet" data-try-decrypt>
+      انقله إلى فك التشفير
+    </button>
+  </div>
+
+  <p class="status" role="status" data-encrypt-status></p>
+</section>
