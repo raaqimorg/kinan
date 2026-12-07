@@ -2,6 +2,7 @@
 import arabicFontUrl from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2?url';
 import '@fontsource/ibm-plex-sans-arabic/400.css';
 import '@fontsource/ibm-plex-sans-arabic/700.css';
+import '@fontsource/handjet/arabic-700.css';
 import '../styles/global.css';
 
 type Props = {
@@ -21,8 +22,8 @@ const { title, description } = Astro.props;
     <meta name="description" content={description} />
     <meta name="robots" content="noindex" />
     <link rel="preload" href={arabicFontUrl} as="font" type="font/woff2" crossorigin />
-    <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#121314" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fbf3de" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#17162e" media="(prefers-color-scheme: dark)" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>

@@ -13,7 +13,6 @@ import {
   decryptErrorMessage,
   encryptErrorMessage,
   invalidKeyMessage,
-  keyFacts,
   keyLabel,
   STATUS,
 } from '../lib/messages';
@@ -30,7 +29,6 @@ const getElement = <T extends Element>(selector: string, elementType: new () => 
 
 const panels = getElement('[data-app]', HTMLElement);
 const keySelect = getElement('[data-key-select]', HTMLSelectElement);
-const keyFactsLine = getElement('[data-key-facts]', HTMLElement);
 const publicKeyField = getElement('[data-public-key]', HTMLTextAreaElement);
 const privateKeyField = getElement('[data-private-key]', HTMLTextAreaElement);
 const generateButton = getElement('[data-generate]', HTMLButtonElement);
@@ -39,11 +37,10 @@ const pasteField = getElement('[data-paste-field]', HTMLTextAreaElement);
 const encryptForm = getElement('[data-encrypt-form]', HTMLFormElement);
 const messageField = getElement('[data-message-field]', HTMLTextAreaElement);
 const messageBytes = getElement('[data-message-bytes]', HTMLElement);
-const ciphertextOutput = getElement('[data-ciphertext-output]', HTMLTextAreaElement);
-const tryDecryptButton = getElement('[data-try-decrypt]', HTMLButtonElement);
 const decryptForm = getElement('[data-decrypt-form]', HTMLFormElement);
 const ciphertextField = getElement('[data-ciphertext-field]', HTMLTextAreaElement);
 const plaintextOutput = getElement('[data-plaintext-output]', HTMLTextAreaElement);
+const messagePanel = getElement('[data-message-panel]', HTMLElement);
 const busyButtons = document.querySelectorAll<HTMLButtonElement>('[data-busy-disable]');
 const copyButtons = document.querySelectorAll<HTMLButtonElement>('[data-copy]');
 
@@ -67,8 +64,7 @@ const statusLine = (selector: string): StatusLine => {
 };
 
 const keyStatus = statusLine('[data-key-status]');
-const encryptStatus = statusLine('[data-encrypt-status]');
-const decryptStatus = statusLine('[data-decrypt-status]');
+const messageStatus = statusLine('[data-message-status]');
 
 const setBusy = (isBusy: boolean): void => {
   for (const button of busyButtons) button.disabled = isBusy;
@@ -93,6 +89,15 @@ const showMessageBytes = (keyring: Keyring): void => {
   messageBytes.toggleAttribute('data-over', bytes > maxMessageBytes);
 };
 
+const showPlaintext = (plaintext?: string): void => {
+  plaintextOutput.value = plaintext ?? '';
+  plaintextOutput.hidden = plaintext === undefined;
+};
+
+const setLocked = (isLocked: boolean): void => {
+  messagePanel.toggleAttribute('data-locked', isLocked);
+};
+
 const showKeyring = (keyring: Keyring): void => {
   const selected = selectedEntry(keyring);
   keySelect.replaceChildren(
@@ -104,13 +109,12 @@ const showKeyring = (keyring: Keyring): void => {
     })
   );
   keySelect.value = selected.id;
-  keyFactsLine.textContent = keyFacts(selected.pair);
   publicKeyField.value = selected.pair.publicKeyPem;
   privateKeyField.value = selected.pair.privateKeyPem;
-  ciphertextOutput.value = '';
-  plaintextOutput.value = '';
-  encryptStatus.clear();
-  decryptStatus.clear();
+  ciphertextField.value = '';
+  showPlaintext();
+  setLocked(false);
+  messageStatus.clear();
   showMessageBytes(keyring);
 };
 
@@ -132,7 +136,7 @@ const copyField = (button: HTMLButtonElement): Effect.Effect<void> => {
     Effect.match({
       onFailure: () => {
         field.select();
-        keyStatus.show(STATUS.copyFailed, 'bad');
+        (messagePanel.contains(button) ? messageStatus : keyStatus).show(STATUS.copyFailed, 'bad');
       },
       onSuccess: () => {
         button.replaceChildren(STATUS.copied);
@@ -229,24 +233,17 @@ const start = Effect.gen(function* () {
       Effect.flatMap((pair) => whileBusy(encrypt(pair, messageField.value))),
       Effect.match({
         onFailure: (error) => {
-          ciphertextOutput.value = '';
-          encryptStatus.show(encryptErrorMessage(error), 'bad');
+          messageStatus.show(encryptErrorMessage(error), 'bad');
         },
         onSuccess: (ciphertext) => {
-          ciphertextOutput.value = ciphertext;
-          encryptStatus.show(STATUS.encrypted, 'good');
+          ciphertextField.value = ciphertext;
+          showPlaintext();
+          setLocked(true);
+          messageStatus.show(STATUS.encrypted, 'good');
         },
       })
     );
   });
-
-  listen(tryDecryptButton, 'click', () =>
-    Effect.sync(() => {
-      if (ciphertextOutput.value === '') return;
-      ciphertextField.value = ciphertextOutput.value;
-      ciphertextField.focus();
-    })
-  );
 
   listen(decryptForm, 'submit', (event) => {
     event.preventDefault();
@@ -254,12 +251,13 @@ const start = Effect.gen(function* () {
       Effect.flatMap((pair) => whileBusy(decrypt(pair, ciphertextField.value))),
       Effect.match({
         onFailure: (error) => {
-          plaintextOutput.value = '';
-          decryptStatus.show(decryptErrorMessage(error), 'bad');
+          showPlaintext();
+          messageStatus.show(decryptErrorMessage(error), 'bad');
         },
         onSuccess: (plaintext) => {
-          plaintextOutput.value = plaintext;
-          decryptStatus.show(STATUS.decrypted, 'good');
+          showPlaintext(plaintext);
+          setLocked(false);
+          messageStatus.show(STATUS.decrypted, 'good');
         },
       })
     );

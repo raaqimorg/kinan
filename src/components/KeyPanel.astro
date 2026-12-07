@@ -1,65 +1,72 @@
 <section class="panel" aria-labelledby="keys-title">
   <h2 id="keys-title">مفاتيحك</h2>
-  <p class="hint">
-    زوج من مفتاحين: العام تشاركه مع من يرسل إليك، والخاص تحتفظ به وحدك لتفك ما يصلك
-  </p>
 
-  <label class="field">
-    <span class="label">المفتاح المستخدم</span>
-    <select data-key-select></select>
-  </label>
-  <p class="facts" data-key-facts></p>
-
-  <div class="field">
-    <div class="field-head">
-      <label class="label" for="public-key">
-        المفتاح العام
-      </label>
-      <button type="button" class="quiet" data-copy="public-key">
-        انسخ
-      </button>
-    </div>
-    <textarea id="public-key" class="code" dir="ltr" rows="5" readonly data-public-key></textarea>
-  </div>
-
-  <div class="field">
-    <div class="field-head">
-      <label class="label" for="private-key">
-        المفتاح الخاص
-      </label>
-      <button type="button" class="quiet" data-copy="private-key">
-        انسخ
-      </button>
-    </div>
-    <textarea id="private-key" class="code" dir="ltr" rows="5" readonly data-private-key></textarea>
-    <p class="hint">من يملك هذا المفتاح يقرأ كل رسالة شفرت بمفتاحك العام، فلا تشاركه</p>
-  </div>
-
-  <div class="actions">
+  <div class="row">
+    <select aria-label="المفتاح الحالي" data-key-select></select>
     <button type="button" data-generate data-busy-disable>
-      ولد مفتاحا جديدا
+      مفتاح جديد
     </button>
   </div>
 
-  <details class="paste">
-    <summary>أضف مفتاحا خاصا لديك</summary>
-    <form class="paste-form" data-paste-form>
-      <label class="field">
-        <span class="label">المفتاح الخاص بصيغة PEM</span>
+  <details class="fold">
+    <summary>اعرض المفتاحين</summary>
+    <div class="fold-body">
+      <div class="field">
+        <div class="field-head">
+          <label class="label" for="public-key">
+            العام: شاركه
+          </label>
+          <button type="button" class="quiet" data-copy="public-key">
+            انسخ
+          </button>
+        </div>
         <textarea
+          id="public-key"
           class="code"
           dir="ltr"
-          rows="6"
-          spellcheck="false"
-          autocomplete="off"
-          placeholder="-----BEGIN PRIVATE KEY-----"
-          required
-          data-paste-field
+          rows="3"
+          readonly
+          data-public-key
         ></textarea>
-      </label>
-      <div class="actions">
+      </div>
+      <div class="field">
+        <div class="field-head">
+          <label class="label" for="private-key">
+            الخاص: لا تشاركه أبدا
+          </label>
+          <button type="button" class="quiet" data-copy="private-key">
+            انسخ
+          </button>
+        </div>
+        <textarea
+          id="private-key"
+          class="code"
+          dir="ltr"
+          rows="3"
+          readonly
+          data-private-key
+        ></textarea>
+      </div>
+    </div>
+  </details>
+
+  <details class="fold">
+    <summary>أضف مفتاحا خاصا عندك</summary>
+    <form class="fold-body" data-paste-form>
+      <textarea
+        class="code"
+        dir="ltr"
+        rows="3"
+        spellcheck="false"
+        autocomplete="off"
+        aria-label="مفتاحك الخاص بصيغة PEM"
+        placeholder="-----BEGIN PRIVATE KEY-----"
+        required
+        data-paste-field
+      ></textarea>
+      <div class="row">
         <button type="submit" data-busy-disable>
-          أضف المفتاح
+          أضف
         </button>
       </div>
     </form>

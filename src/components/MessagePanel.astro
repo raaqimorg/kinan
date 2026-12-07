@@ -1,0 +1,65 @@
+---
+import PixelLock from './PixelLock.astro';
+---
+
+<section class="panel" aria-labelledby="message-title" data-message-panel>
+  <header class="panel-head">
+    <h2 id="message-title">جرب</h2>
+    <PixelLock />
+  </header>
+
+  <form data-encrypt-form>
+    <textarea
+      rows="2"
+      required
+      aria-label="رسالتك"
+      placeholder="اكتب سرا صغيرا، مثل: أنا من أكل آخر قطعة كنافة"
+      data-message-field
+    ></textarea>
+    <div class="row">
+      <button type="submit" class="primary" data-busy-disable>
+        شفر
+      </button>
+      <span class="count" data-message-bytes></span>
+    </div>
+  </form>
+
+  <form data-decrypt-form>
+    <div class="field">
+      <div class="field-head">
+        <label class="label" for="ciphertext">
+          النص المشفر
+        </label>
+        <button type="button" class="quiet" data-copy="ciphertext">
+          انسخ
+        </button>
+      </div>
+      <textarea
+        id="ciphertext"
+        class="code"
+        dir="ltr"
+        rows="3"
+        spellcheck="false"
+        autocomplete="off"
+        required
+        data-ciphertext-field
+      ></textarea>
+    </div>
+    <div class="row">
+      <button type="submit" class="primary" data-busy-disable>
+        فك
+      </button>
+    </div>
+  </form>
+
+  <textarea
+    rows="2"
+    dir="auto"
+    readonly
+    hidden
+    aria-label="الرسالة بعد فك التشفير"
+    data-plaintext-output
+  ></textarea>
+
+  <p class="status" role="status" data-message-status></p>
+</section>

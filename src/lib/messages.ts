@@ -1,56 +1,50 @@
 import { toArabicDigits } from './arabic';
-import { type InvalidCiphertext, InvalidKey, type KeyPair, MessageTooLong } from './rsa';
+import { type InvalidCiphertext, InvalidKey, MessageTooLong } from './rsa';
 import type { KeySource } from './storage';
 
-const SOURCE_NAMES: Readonly<Record<KeySource, string>> = {
-  generated: 'مولد',
-  pasted: 'ملصق',
-};
-
 export const keyLabel = (position: number, source: KeySource): string =>
-  `المفتاح ${toArabicDigits(position)} (${SOURCE_NAMES[source]})`;
-
-export const keyFacts = (pair: KeyPair): string =>
-  `طوله ${toArabicDigits(pair.modulusBits)} بت، وأسه العام ${toArabicDigits(pair.publicExponent)}، وأطول رسالة يشفرها ${toArabicDigits(pair.maxMessageBytes)} بايت`;
+  source === 'pasted'
+    ? `مفتاح ${toArabicDigits(position)} (مستورد)`
+    : `مفتاح ${toArabicDigits(position)}`;
 
 export const byteCount = (bytes: number, maxBytes: number): string =>
   `${toArabicDigits(bytes)} من ${toArabicDigits(maxBytes)} بايت`;
 
 export const STATUS = {
-  insecure: 'يحتاج التشفير إلى صفحة آمنة، افتحها عبر https أو localhost',
-  generateFailed: 'تعذر توليد المفتاح في هذا المتصفح',
-  generating: 'جار توليد المفتاح',
-  generated: 'ولد مفتاح جديد واختير',
-  added: 'أضيف المفتاح واختير',
-  known: 'هذا المفتاح محفوظ من قبل، فاخترته',
-  encrypted: 'شفرت الرسالة بالمفتاح العام، ولا يفكها إلا المفتاح الخاص',
-  decrypted: 'فكت الرسالة بالمفتاح الخاص',
-  copied: 'نسخ',
-  copyFailed: 'تعذر النسخ، حدد النص وانسخه بنفسك',
+  insecure: 'التشفير لا يعمل إلا في صفحة آمنة. افتح كنان عبر https أو localhost',
+  generateFailed: 'لم يستطع هذا المتصفح صنع مفتاح',
+  generating: 'نبحث عن عددين أوليين كبيرين',
+  generated: 'مفتاحك الجديد جاهز',
+  added: 'أضفنا مفتاحك واخترناه',
+  known: 'هذا المفتاح عندك من قبل، فاخترناه',
+  encrypted: 'قفلناها. لا يفتحها إلا مفتاحك الخاص',
+  decrypted: 'انفتح القفل',
+  copied: 'تم النسخ',
+  copyFailed: 'لم ينجح النسخ. حدد النص وانسخه يدويا',
 } as const;
 
 export const invalidKeyMessage = (error: InvalidKey): string => {
   switch (error.problem) {
     case 'notPem':
-      return 'الصق مفتاحا خاصا بصيغة PEM، يبدأ بالسطر BEGIN PRIVATE KEY';
+      return 'هذا لا يشبه مفتاحا خاصا. المطلوب صيغة PEM تبدأ بالسطر BEGIN PRIVATE KEY';
     case 'pkcs1':
-      return 'هذا مفتاح بصيغة PKCS #1، حوله إلى PKCS #8 بالأمر openssl pkcs8 -topk8 -nocrypt -in key.pem';
+      return 'هذا مفتاح بصيغة PKCS #1، وكنان يقرأ PKCS #8. حوله بهذا الأمر: openssl pkcs8 -topk8 -nocrypt -in key.pem';
     case 'unreadable':
-      return 'تعذرت قراءة المفتاح، تأكد أنه مفتاح RSA خاص كامل وغير محمي بكلمة مرور';
+      return 'لم نستطع قراءة المفتاح. تأكد أنه مفتاح RSA خاص، كامل، وبلا كلمة مرور';
   }
 };
 
 export const encryptErrorMessage = (error: MessageTooLong | InvalidKey): string =>
   error instanceof MessageTooLong
-    ? `الرسالة ${toArabicDigits(error.bytes)} بايت، وأطول ما يشفره هذا المفتاح ${toArabicDigits(error.maxBytes)} بايت`
+    ? `الرسالة ${toArabicDigits(error.bytes)} بايت، والحد ${toArabicDigits(error.maxBytes)} بايت. اختصرها قليلا`
     : invalidKeyMessage(error);
 
 export const decryptErrorMessage = (error: InvalidCiphertext | InvalidKey): string => {
   if (error instanceof InvalidKey) return invalidKeyMessage(error);
   switch (error.problem) {
     case 'notBase64':
-      return 'النص المشفر ليس بصيغة Base64';
+      return 'هذا ليس نصا مشفرا. النص المشفر يكون بصيغة Base64';
     case 'undecryptable':
-      return 'تعذر فك التشفير، فالرسالة شفرت بمفتاح آخر أو تغير شيء في النص المشفر';
+      return 'لم ينفتح القفل. الرسالة مشفرة بمفتاح آخر، أو أن أحدا عبث بالنص المشفر';
   }
 };
