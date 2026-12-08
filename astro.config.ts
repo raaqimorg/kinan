@@ -1,3 +1,4 @@
+import { AstroPWAIntegration } from '@vite-pwa/astro';
 import { defineConfig, fontProviders } from 'astro/config';
 
 const ARABIC_RANGE =
@@ -15,6 +16,30 @@ const plexFile = (subset: 'arabic' | 'latin', weight: 400 | 600): string =>
 export default defineConfig({
   site: 'https://kinan.raaqim.org',
   output: 'static',
+  integrations: [
+    AstroPWAIntegration({
+      strategies: 'generateSW',
+      registerType: 'prompt',
+      injectRegister: false,
+      manifest: false,
+      filename: 'sw.js',
+      generateSW: {
+        globPatterns: ['_astro/**/*.{js,css,woff2}', 'favicon.svg'],
+        navigateFallback: null,
+        skipWaiting: true,
+        clientsClaim: true,
+        cleanupOutdatedCaches: true,
+        runtimeCaching: [
+          {
+            urlPattern: ({ url, sameOrigin }) =>
+              sameOrigin && ['/', '/send/', '/open/'].includes(url.pathname),
+            handler: 'NetworkFirst',
+            options: { cacheName: 'kinan-pages' },
+          },
+        ],
+      },
+    }),
+  ],
   fonts: [
     {
       provider: fontProviders.local(),

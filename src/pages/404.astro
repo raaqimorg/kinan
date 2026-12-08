@@ -1,0 +1,30 @@
+---
+import Choices from '../components/Choices.astro';
+import Page from '../layouts/Page.astro';
+---
+
+<Page
+  title="لم نجد هذه الصفحة | كنان"
+  description="الرابط الذي فتحته غير موجود في كنان. ابدأ من هنا: أرسل رسالة سرية أو افتح رسالة وصلتك"
+  notFound
+>
+  <section class="missing" aria-labelledby="missing-title">
+    <h2 id="missing-title">لم نجد هذه الصفحة</h2>
+    <p class="missing-note">
+      ربما نقص من الرابط حرف. اختر ما تريد، أو <a href="/">ارجع إلى البداية</a>
+    </p>
+  </section>
+  <Choices />
+</Page>
+
+<style>
+  .missing {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .missing-note {
+    color: var(--color-text-secondary);
+    text-wrap: pretty;
+  }
+</style>

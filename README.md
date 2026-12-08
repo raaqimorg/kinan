@@ -20,6 +20,7 @@ Kinan is for learning. It keeps your private keys in this browser's local storag
 - **Send**: write the message, and lock it with the chosen friend's public key. A counter shows the length in bytes against the key's limit (190 bytes for 2048 bits), because RSA counts bytes, not letters, and an Arabic letter takes two. The share button sends the locked message with a link to `/open/`.
 - **Open**: paste what your friend sent, the whole note or only the locked text, and the page tries every private key you have, so you never pick one. A message locked for someone else, or one someone changed, fails with a clear message.
 - **Your keys**: a key row on the home page opens the key sheet, which shows both keys in PEM, each with a copy button. Generate another key, or paste a private key you already have (PKCS #8 PEM, `BEGIN PRIVATE KEY`), and pick the one to share.
+- **Works offline** after the first visit: a service worker keeps the three pages and their files, and always asks the network first, so a new version shows on the next load.
 - **How RSA works**, in three short points under the tool, and beside it on a wide screen: why the public key cannot reveal the private one, the OAEP padding that makes each ciphertext different, and the length limit with why real apps encrypt an AES key with RSA instead of the message.
 - **Errors in plain Arabic**: a key that is not PEM, a PKCS #1 key (with the `openssl` command that converts it), a message that is too long, a ciphertext that is not base64.
 
@@ -48,7 +49,7 @@ bun run dev      # http://localhost:4321
 bun run ci       # format, lint, types, tests, and build
 ```
 
-Astro builds three static pages into `dist/`. Web Crypto works only in a secure context, so open the page on `localhost` or over HTTPS, not by a LAN address over HTTP.
+Astro builds three static pages and a 404 page into `dist/`, with the service worker `sw.js`. Web Crypto works only in a secure context, so open the page on `localhost` or over HTTPS, not by a LAN address over HTTP.
 
 ## Contributing
 

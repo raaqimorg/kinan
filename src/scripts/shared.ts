@@ -17,6 +17,8 @@ export type Session = {
   readonly update: (change: (current: Keyring) => Keyring) => Effect.Effect<Keyring>;
 };
 
+const OFFLINE_PAGES = ['/', '/send/', '/open/'];
+
 const FADE_MILLIS = 200;
 const REDUCED_FADE_MILLIS = 120;
 
@@ -189,6 +191,19 @@ export const share = (button: HTMLButtonElement, status: StatusLine): Effect.Eff
   }).pipe(Effect.catch((error) => (isCancel(error) ? Effect.void : copyShared(text, status))));
 };
 
+const keepOffline = (): Effect.Effect<void> =>
+  'serviceWorker' in navigator
+    ? Effect.tryPromise(async () => {
+        await navigator.serviceWorker.register('/sw.js');
+        if (navigator.serviceWorker.controller === null) {
+          await new Promise((resolve) => {
+            navigator.serviceWorker.addEventListener('controllerchange', resolve, { once: true });
+          });
+        }
+        await Promise.all(OFFLINE_PAGES.map((path) => fetch(path)));
+      }).pipe(Effect.ignore)
+    : Effect.void;
+
 export const boot = (
   bootStatus: StatusLine,
   show: (keyring: Keyring) => void,
@@ -199,6 +214,7 @@ export const boot = (
       bootStatus.show(STATUS.insecure, 'bad');
       return;
     }
+    yield* Effect.forkDetach(keepOffline());
     yield* pruneStorage();
     const keyring = yield* restoreKeyring(yield* loadSavedKeyring());
     yield* saveKeyring(toSaved(keyring));

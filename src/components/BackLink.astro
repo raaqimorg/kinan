@@ -14,10 +14,36 @@ import Icon from './Icon.astro';
     justify-self: start;
     gap: var(--space-1);
     min-block-size: var(--size-tap);
-    padding-inline-end: var(--space-3);
+    margin-block-end: var(--space-4);
+    margin-inline-start: calc(-1 * var(--space-2));
+    padding-inline: var(--space-2) var(--space-3);
+    border-radius: var(--radius-xs);
     color: var(--color-accent-text);
     font-weight: var(--weight-strong);
     text-decoration: none;
+    transition: background-color var(--duration-fast) var(--ease-standard);
+  }
+
+  .back:active {
+    background-color: var(--color-accent-soft);
+  }
+
+  @media (hover: hover) {
+    .back:hover {
+      background-color: var(--color-accent-soft);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .back {
+      transition:
+        background-color var(--duration-fast) var(--ease-standard),
+        scale var(--duration-fast) var(--ease-standard);
+    }
+
+    .back:active {
+      scale: 0.98;
+    }
   }
 
   .back :global(.icon):dir(ltr) {

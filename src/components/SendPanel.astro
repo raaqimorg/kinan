@@ -163,8 +163,20 @@ import StatusLine from './StatusLine.astro';
     min-block-size: var(--size-row);
     padding-inline: var(--space-4) var(--space-3);
     font-weight: var(--weight-strong);
+    border-radius: var(--radius-xs);
     list-style: none;
     cursor: pointer;
+    transition: background-color var(--duration-fast) var(--ease-standard);
+  }
+
+  .add-friend-summary:active {
+    background-color: var(--color-accent-soft);
+  }
+
+  @media (hover: hover) {
+    .add-friend-summary:hover {
+      background-color: var(--color-accent-soft);
+    }
   }
 
   .add-friend-summary::-webkit-details-marker {
