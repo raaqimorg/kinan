@@ -2,7 +2,7 @@ import { Effect, Option, Schema } from 'effect';
 
 export const STORAGE_PREFIX = 'kinan.';
 export const KEYRING_KEY = `${STORAGE_PREFIX}keyring`;
-export const KEYRING_VERSION = 1;
+export const KEYRING_VERSION = 2;
 
 export const KeySourceSchema = Schema.Literals(['generated', 'pasted']);
 export type KeySource = typeof KeySourceSchema.Type;
@@ -14,10 +14,19 @@ export const SavedKeySchema = Schema.Struct({
 });
 export type SavedKey = typeof SavedKeySchema.Type;
 
+export const SavedFriendSchema = Schema.Struct({
+  id: Schema.NonEmptyString,
+  name: Schema.NonEmptyString,
+  publicKeyPem: Schema.NonEmptyString,
+});
+export type SavedFriend = typeof SavedFriendSchema.Type;
+
 export const SavedKeyringSchema = Schema.Struct({
   version: Schema.Literal(KEYRING_VERSION),
   selectedId: Schema.String,
   keys: Schema.Array(SavedKeySchema),
+  selectedFriendId: Schema.String,
+  friends: Schema.Array(SavedFriendSchema),
 });
 export type SavedKeyring = typeof SavedKeyringSchema.Type;
 

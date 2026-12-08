@@ -1,0 +1,26 @@
+---
+import Icon from './Icon.astro';
+---
+
+<a class="back" href="/">
+  <Icon name="chevron-forward" />
+  <span>رجوع</span>
+</a>
+
+<style>
+  .back {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: var(--space-1);
+    min-block-size: var(--size-tap);
+    padding-inline-end: var(--space-3);
+    color: var(--color-accent-text);
+    font-weight: var(--weight-strong);
+    text-decoration: none;
+  }
+
+  .back :global(.icon):dir(ltr) {
+    transform: scaleX(-1);
+  }
+</style>

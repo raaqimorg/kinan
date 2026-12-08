@@ -1,6 +1,15 @@
 import { Option } from 'effect';
 import { describe, expect, it } from 'vitest';
-import { base64ToBytes, bytesToBase64, fromPem, isPkcs1PrivateKey, toPem } from './pem';
+import {
+  base64ToBytes,
+  bytesToBase64,
+  findBase64,
+  fromPem,
+  hasPrivateKey,
+  isPkcs1PrivateKey,
+  isPkcs1PublicKey,
+  toPem,
+} from './pem';
 
 const everyByte = Uint8Array.from({ length: 256 }, (_, index) => index);
 
@@ -45,5 +54,30 @@ describe('PEM', () => {
   it('tells a PKCS #1 private key apart', () => {
     expect(isPkcs1PrivateKey('-----BEGIN RSA PRIVATE KEY-----\nAQID\n')).toBe(true);
     expect(isPkcs1PrivateKey(toPem('PRIVATE KEY', everyByte))).toBe(false);
+  });
+});
+
+describe('findBase64', () => {
+  it('finds the ciphertext inside a shared message', () => {
+    const shared = 'رسالة سرية لك\nhttps://kinan.raaqim.org/#open\n\nAQIDBAUG+/==\n';
+    expect(findBase64(shared)).toBe('AQIDBAUG+/==');
+  });
+
+  it('joins a ciphertext broken over lines', () => {
+    expect(findBase64(' AQID\r\nBAUG \n')).toBe('AQIDBAUG');
+  });
+
+  it('keeps text with no base64 line as it is', () => {
+    expect(findBase64('ليس هنا شيء')).toBe('ليس هنا شيء');
+  });
+});
+
+describe('key kinds', () => {
+  it('spots private keys and PKCS #1 public keys', () => {
+    expect(hasPrivateKey('-----BEGIN PRIVATE KEY-----')).toBe(true);
+    expect(hasPrivateKey('-----BEGIN RSA PRIVATE KEY-----')).toBe(true);
+    expect(hasPrivateKey('-----BEGIN PUBLIC KEY-----')).toBe(false);
+    expect(isPkcs1PublicKey('-----BEGIN RSA PUBLIC KEY-----')).toBe(true);
+    expect(isPkcs1PublicKey('-----BEGIN PUBLIC KEY-----')).toBe(false);
   });
 });

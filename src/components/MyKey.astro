@@ -1,0 +1,41 @@
+---
+import CopyButton from './CopyButton.astro';
+import KeyRow from './KeyRow.astro';
+import ShareButton from './ShareButton.astro';
+import StatusLine from './StatusLine.astro';
+---
+
+<section class="mine" aria-labelledby="mine-title">
+  <div class="step">
+    <div class="step-head">
+      <h2 id="mine-title" class="mine-title">
+        مفتاحك العام
+      </h2>
+      <CopyButton target="public-key" label="انسخ مفتاحك العام" />
+    </div>
+    <p class="note" id="mine-note">
+      أرسله لصديقك مرة واحدة، ليقفل لك رسائله فلا يفتحها غيرك
+    </p>
+    <ShareButton target="public-key" kind="key" label="شارك مفتاحك العام" />
+    <StatusLine
+      id="share-key-status"
+      tone="busy"
+      text="لحظة، نجهز مفاتيحك…"
+      data-share-key-status
+    />
+    <span class="visually-hidden" role="status" data-announcer></span>
+  </div>
+  <KeyRow />
+</section>
+
+<style>
+  .mine {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .mine-title {
+    font-size: var(--text-body);
+  }
+</style>

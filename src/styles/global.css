@@ -208,6 +208,7 @@ a {
   background-color: var(--color-surface-sunken);
 }
 
+.field input,
 .field textarea {
   display: block;
   inline-size: 100%;
@@ -218,6 +219,10 @@ a {
   outline: 0;
   resize: none;
   appearance: none;
+}
+
+.field input {
+  min-block-size: var(--size-control);
 }
 
 .field textarea::placeholder {
@@ -370,6 +375,12 @@ a {
 .status[data-tone="bad"] .icon-alert,
 .status[data-tone="busy"] .icon-spinner {
   display: block;
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
 }
 
 .step {

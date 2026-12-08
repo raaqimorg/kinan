@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { byteCount, decryptErrorMessage, encryptErrorMessage, keyLabel, STATUS } from './messages';
+import {
+  byteCount,
+  decryptErrorMessage,
+  encryptErrorMessage,
+  friendKeyMessage,
+  keyLabel,
+  removeFriendQuestion,
+  shareKeyText,
+  shareMessageText,
+  STATUS,
+} from './messages';
 import { InvalidCiphertext, InvalidKey, MessageTooLong } from './rsa';
 
 describe('messages', () => {
@@ -21,6 +31,19 @@ describe('messages', () => {
       'Base64'
     );
     expect(decryptErrorMessage(new InvalidKey({ problem: 'notPem' }))).toContain('PEM');
+    expect(friendKeyMessage(new InvalidKey({ problem: 'privateKey' }))).toContain('مفتاح خاص');
+    expect(friendKeyMessage(new InvalidKey({ problem: 'pkcs1' }))).toContain('-pubout');
+  });
+
+  it('puts the link and the text to paste on their own lines when sharing', () => {
+    expect(shareKeyText('https://kinan.raaqim.org/#send', 'PEM').split('\n').slice(1)).toEqual([
+      'https://kinan.raaqim.org/#send',
+      '',
+      'PEM',
+    ]);
+    expect(shareMessageText('https://kinan.raaqim.org/#open', 'AQID').split('\n').at(-1)).toBe(
+      'AQID'
+    );
   });
 
   it('has no diacritics and no em-dashes', () => {
@@ -29,9 +52,13 @@ describe('messages', () => {
       keyLabel(1, 'generated'),
       keyLabel(2, 'pasted'),
       encryptErrorMessage(new MessageTooLong({ bytes: 200, maxBytes: 190 })),
-      ...(['notPem', 'pkcs1', 'unreadable'] as const).map((problem) =>
-        encryptErrorMessage(new InvalidKey({ problem }))
-      ),
+      ...(['notPem', 'pkcs1', 'unreadable', 'privateKey', 'weak'] as const).flatMap((problem) => [
+        encryptErrorMessage(new InvalidKey({ problem })),
+        friendKeyMessage(new InvalidKey({ problem })),
+      ]),
+      removeFriendQuestion('سارة'),
+      shareKeyText('u', 'k'),
+      shareMessageText('u', 'c'),
       ...(['notBase64', 'undecryptable'] as const).map((problem) =>
         decryptErrorMessage(new InvalidCiphertext({ problem }))
       ),

@@ -1,0 +1,142 @@
+---
+import BackLink from './BackLink.astro';
+import Icon from './Icon.astro';
+import StatusLine from './StatusLine.astro';
+---
+
+<section class="panel" aria-labelledby="open-title" data-open-panel data-state="idle">
+  <BackLink />
+  <h2 id="open-title">افتح رسالة وصلتك</h2>
+
+  <form class="step" data-decrypt-form>
+    <div class="step-head">
+      <span class="step-number" aria-hidden="true">
+        ١
+      </span>
+      <label class="step-label" for="ciphertext">
+        الرسالة المقفلة
+      </label>
+      <Icon name="lock" class="lock" />
+    </div>
+    <div class="field">
+      <textarea
+        id="ciphertext"
+        class="field-code"
+        dir="ltr"
+        lang="en"
+        translate="no"
+        rows="3"
+        spellcheck="false"
+        autocomplete="off"
+        autocapitalize="off"
+        required
+        placeholder="الصق هنا ما أرسله صديقك…"
+        aria-describedby="open-note decrypt-status"
+        data-ciphertext-field
+      ></textarea>
+    </div>
+    <p class="note" id="open-note">
+      نجرب كل مفاتيحك الخاصة، فلا تحتاج أن تختار واحدا
+    </p>
+    <button type="submit" class="button button-block" data-fill="locked" disabled data-busy-disable>
+      افتح الرسالة
+      <Icon name="spinner" class="button-spinner" />
+    </button>
+    <StatusLine id="decrypt-status" tone="busy" text="لحظة، نجهز مفاتيحك…" data-decrypt-status />
+  </form>
+
+  <div class="step">
+    <div class="step-head">
+      <span class="step-number" aria-hidden="true">
+        ٢
+      </span>
+      <span class="step-label" id="result-label">
+        الرسالة
+      </span>
+      <Icon name="check" class="result-check" />
+    </div>
+    <div class="result" role="group" aria-labelledby="result-label" tabindex="-1" data-result>
+      <p class="result-hint">تظهر الرسالة هنا بعد فتح القفل</p>
+      <p class="result-text" dir="auto" data-plaintext-output></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .field-code::placeholder {
+    font-family: var(--font-ui);
+    text-align: right;
+  }
+
+  .lock {
+    color: var(--color-accent-text);
+  }
+
+  .lock :global(.shackle) {
+    transform: none;
+  }
+
+  [data-state='opened'] .lock {
+    color: var(--color-text-secondary);
+  }
+
+  [data-state='opened'] .lock :global(.shackle) {
+    transform: translateY(-4px);
+  }
+
+  .result-check {
+    color: var(--color-success);
+    visibility: hidden;
+  }
+
+  .step:has([data-filled]) .result-check {
+    visibility: visible;
+  }
+
+  .result {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-block-size: calc(3lh + 2 * var(--space-3) + 2px);
+    max-block-size: calc(3lh + 2 * var(--space-3) + 2px);
+    padding: var(--space-3) var(--space-4);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-l);
+    overflow: auto;
+    transition:
+      border-color var(--duration-fast) var(--ease-standard),
+      background-color var(--duration-fast) var(--ease-standard);
+  }
+
+  .result > p {
+    grid-area: 1 / 1;
+  }
+
+  .result-hint {
+    place-self: center;
+    color: var(--color-text-secondary);
+    font-size: var(--text-footnote);
+    line-height: var(--leading-snug);
+    text-align: center;
+  }
+
+  .result-text {
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+
+  .result[data-filled] {
+    border-style: solid;
+    border-color: var(--color-success);
+    background-color: var(--color-surface);
+  }
+
+  .result[data-filled] .result-hint {
+    visibility: hidden;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lock :global(.shackle) {
+      transition: transform var(--duration-base) var(--ease-out);
+    }
+  }
+</style>

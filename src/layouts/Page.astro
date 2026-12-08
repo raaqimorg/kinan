@@ -1,5 +1,7 @@
 ---
 import { Font } from 'astro:assets';
+import Icon from '../components/Icon.astro';
+import Lesson from '../components/Lesson.astro';
 import '../styles/global.css';
 
 type Props = {
@@ -10,6 +12,7 @@ type Props = {
 const { title, description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const image = new URL('/og.png', Astro.site);
+const imageAlt = 'جرب تشفير RSA في متصفحك | كنان';
 ---
 
 <!doctype html>
@@ -29,7 +32,7 @@ const image = new URL('/og.png', Astro.site);
     <meta property="og:image" content={image} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={title} />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <Font cssVariable="--font-plex" preload />
     <Font cssVariable="--font-cascadia" preload />
@@ -39,6 +42,107 @@ const image = new URL('/og.png', Astro.site);
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
-    <slot />
+    <div class="page">
+      <header class="masthead">
+        <h1>كنان</h1>
+        <p>رسائل سرية بينك وبين صديقك. مفتاح يقفل، ومفتاح يفتح</p>
+      </header>
+      <noscript>
+        <p class="no-script">
+          <Icon name="alert" />
+          <span>كنان لا يعمل بلا جافا سكريبت، فالتشفير كله يجري في متصفحك</span>
+        </p>
+      </noscript>
+      <main class="tool">
+        <slot />
+      </main>
+      <div class="side">
+        <Lesson />
+        <footer class="colophon">
+          <a href="https://github.com/raaqimorg/kinan">المصدر على GitHub</a>
+        </footer>
+      </div>
+    </div>
   </body>
 </html>
+
+<style>
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+    max-inline-size: var(--size-measure);
+    margin-inline: auto;
+    padding-top: max(var(--space-6), env(safe-area-inset-top));
+    padding-right: max(var(--size-gutter), env(safe-area-inset-right));
+    padding-bottom: max(var(--space-10), env(safe-area-inset-bottom));
+    padding-left: max(var(--size-gutter), env(safe-area-inset-left));
+  }
+
+  .masthead p {
+    color: var(--color-text-secondary);
+  }
+
+  .tool,
+  .side {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tool {
+    gap: var(--space-8);
+  }
+
+  .side {
+    gap: var(--space-2);
+  }
+
+  .no-script {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    border: 1px solid var(--color-danger);
+    border-radius: var(--radius-l);
+    background-color: var(--color-surface);
+    color: var(--color-danger);
+  }
+
+  .no-script :global(.icon) {
+    margin-block-start: calc((1lh - var(--size-icon)) / 2);
+  }
+
+  .colophon {
+    font-size: var(--text-footnote);
+  }
+
+  .colophon a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--size-tap);
+  }
+
+  @media (scripting: none) {
+    .tool {
+      display: none;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .page {
+      grid-template-columns: minmax(0, 35rem) minmax(0, 1fr);
+      align-items: start;
+      column-gap: var(--space-12);
+      max-inline-size: var(--size-measure-wide);
+    }
+
+    .masthead {
+      grid-column: 1 / -1;
+    }
+
+    .side {
+      position: sticky;
+      inset-block-start: var(--space-6);
+    }
+  }
+</style>

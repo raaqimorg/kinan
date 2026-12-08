@@ -3,17 +3,22 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import {
   byteLength,
   decrypt,
+  decryptWithAny,
   encrypt,
   generateKeyPair,
   importPrivateKeyPem,
+  importPublicKeyPem,
   InvalidCiphertext,
   InvalidKey,
   type KeyPair,
   maxMessageBytesFor,
   MessageTooLong,
 } from './rsa';
+import { toPem } from './pem';
 
 const problemOf = (text: string) => Effect.runPromise(Effect.flip(importPrivateKeyPem(text)));
+
+const publicProblemOf = (text: string) => Effect.runPromise(Effect.flip(importPublicKeyPem(text)));
 
 let pair: KeyPair;
 let otherPair: KeyPair;
@@ -64,7 +69,71 @@ describe('importPrivateKeyPem', () => {
   });
 });
 
+describe('importPublicKeyPem', () => {
+  it('reads a friend key, also inside a longer shared message', async () => {
+    const shared = `هذا مفتاحي العام\nhttps://kinan.raaqim.org/#send\n\n${pair.publicKeyPem}\n`;
+    expect(await Effect.runPromise(importPublicKeyPem(shared))).toEqual({
+      publicKeyPem: pair.publicKeyPem,
+      modulusBits: 2048,
+      maxMessageBytes: 190,
+    });
+  });
+
+  it('names what is wrong with a key it cannot use', async () => {
+    expect(await publicProblemOf('hello')).toEqual(new InvalidKey({ problem: 'notPem' }));
+    expect(await publicProblemOf(pair.privateKeyPem)).toEqual(
+      new InvalidKey({ problem: 'privateKey' })
+    );
+    expect(
+      await publicProblemOf('-----BEGIN RSA PRIVATE KEY-----\nAQID\n-----END RSA PRIVATE KEY-----')
+    ).toEqual(new InvalidKey({ problem: 'privateKey' }));
+    expect(
+      await publicProblemOf('-----BEGIN RSA PUBLIC KEY-----\nAQID\n-----END RSA PUBLIC KEY-----')
+    ).toEqual(new InvalidKey({ problem: 'pkcs1' }));
+    expect(
+      await publicProblemOf('-----BEGIN PUBLIC KEY-----\nAQID\n-----END PUBLIC KEY-----')
+    ).toEqual(new InvalidKey({ problem: 'unreadable' }));
+  });
+
+  it('refuses a key shorter than 2048 bits', async () => {
+    const weak = await crypto.subtle.generateKey(
+      {
+        name: 'RSA-OAEP',
+        hash: 'SHA-256',
+        modulusLength: 1024,
+        publicExponent: new Uint8Array([1, 0, 1]),
+      },
+      true,
+      ['encrypt', 'decrypt']
+    );
+    const spki = new Uint8Array(await crypto.subtle.exportKey('spki', weak.publicKey));
+    expect(await publicProblemOf(toPem('PUBLIC KEY', spki))).toEqual(
+      new InvalidKey({ problem: 'weak' })
+    );
+  });
+});
+
 describe('encrypt and decrypt', () => {
+  it('locks with a friend key so only the friend private key opens it', async () => {
+    const friend = await Effect.runPromise(importPublicKeyPem(otherPair.publicKeyPem));
+    const ciphertext = await Effect.runPromise(encrypt(friend, 'سر بيننا'));
+    expect(await Effect.runPromise(decrypt(otherPair, ciphertext))).toBe('سر بيننا');
+    expect(await Effect.runPromise(Effect.flip(decrypt(pair, ciphertext)))).toEqual(
+      new InvalidCiphertext({ problem: 'undecryptable' })
+    );
+  });
+
+  it('opens with whichever of the keys it was locked for', async () => {
+    const ciphertext = await Effect.runPromise(encrypt(otherPair, 'secret'));
+    expect(await Effect.runPromise(decryptWithAny([pair, otherPair], ciphertext))).toBe('secret');
+    expect(await Effect.runPromise(Effect.flip(decryptWithAny([pair], ciphertext)))).toEqual(
+      new InvalidCiphertext({ problem: 'undecryptable' })
+    );
+    expect(
+      await Effect.runPromise(Effect.flip(decryptWithAny([pair, otherPair], 'not base64!')))
+    ).toEqual(new InvalidCiphertext({ problem: 'notBase64' }));
+  });
+
   it('decrypts what it encrypted, Arabic included', async () => {
     const message = 'السلام عليكم, hello';
     const ciphertext = await Effect.runPromise(encrypt(pair, message));

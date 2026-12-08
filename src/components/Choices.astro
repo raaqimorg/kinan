@@ -1,0 +1,128 @@
+---
+import Icon from './Icon.astro';
+---
+
+<section class="choices" aria-labelledby="choices-title">
+  <h2 id="choices-title">ماذا تريد أن تفعل؟</h2>
+  <ul class="choice-list" role="list">
+    <li>
+      <a class="choice" href="/send/">
+        <span class="choice-tile">
+          <Icon name="lock" />
+        </span>
+        <span class="choice-text">
+          <span class="choice-title">أرسل رسالة سرية</span>
+          <span class="choice-note">اقفلها بمفتاح صديقك العام، فلا يفتحها غيره</span>
+        </span>
+        <Icon name="chevron-forward" class="choice-chevron" />
+      </a>
+    </li>
+    <li>
+      <a class="choice" href="/open/">
+        <span class="choice-tile choice-tile-open">
+          <Icon name="lock" />
+        </span>
+        <span class="choice-text">
+          <span class="choice-title">افتح رسالة وصلتك</span>
+          <span class="choice-note">افتحها بمفتاحك الخاص، الذي لا يعرفه غيرك</span>
+        </span>
+        <Icon name="chevron-forward" class="choice-chevron" />
+      </a>
+    </li>
+  </ul>
+</section>
+
+<style>
+  .choices {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .choice-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  .choice {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-block-size: 5.5rem;
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-l);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    text-decoration: none;
+    transition: background-color var(--duration-fast) var(--ease-standard);
+  }
+
+  .choice-tile {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 3rem;
+    block-size: 3rem;
+    border-radius: var(--radius-m);
+    background-color: var(--color-accent-soft);
+    color: var(--color-accent-text);
+  }
+
+  .choice-tile :global(.icon) {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+  }
+
+  .choice-tile-open :global(.shackle) {
+    transform: translateY(-4px);
+  }
+
+  .choice-text {
+    display: grid;
+    flex: 1;
+    gap: var(--space-1);
+    min-inline-size: 0;
+  }
+
+  .choice-title {
+    font-weight: var(--weight-strong);
+    line-height: var(--leading-tight);
+  }
+
+  .choice-note {
+    color: var(--color-text-secondary);
+    font-size: var(--text-footnote);
+    line-height: var(--leading-snug);
+  }
+
+  .choice-chevron {
+    color: var(--color-text-secondary);
+  }
+
+  .choice-chevron:dir(rtl) {
+    transform: scaleX(-1);
+  }
+
+  @media (hover: hover) {
+    .choice:hover {
+      background-color: var(--color-surface-sunken);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .choice {
+      transition:
+        background-color var(--duration-fast) var(--ease-standard),
+        scale var(--duration-fast) var(--ease-standard);
+    }
+
+    .choice:active {
+      scale: 0.99;
+    }
+  }
+</style>

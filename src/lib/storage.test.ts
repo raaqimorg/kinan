@@ -42,9 +42,11 @@ const blockedStorage = new Proxy(
 );
 
 const saved: SavedKeyring = {
-  version: 1,
+  version: 2,
   selectedId: 'one',
   keys: [{ id: 'one', source: 'generated', privateKeyPem: '-----BEGIN PRIVATE KEY-----' }],
+  selectedFriendId: 'sara',
+  friends: [{ id: 'sara', name: 'سارة', publicKeyPem: '-----BEGIN PUBLIC KEY-----' }],
 };
 
 afterEach(() => {
@@ -67,12 +69,14 @@ describe('decodeSavedKeyring', () => {
       'not json',
       'null',
       '[]',
-      JSON.stringify({ ...saved, version: 2 }),
-      JSON.stringify({ ...saved, version: '1' }),
+      JSON.stringify({ ...saved, version: 1 }),
+      JSON.stringify({ ...saved, version: '2' }),
       JSON.stringify({ ...saved, keys: 'none' }),
       JSON.stringify({ ...saved, keys: [{ id: '', source: 'generated', privateKeyPem: 'x' }] }),
       JSON.stringify({ ...saved, keys: [{ id: 'one', source: 'stolen', privateKeyPem: 'x' }] }),
-      JSON.stringify({ version: 1, keys: [] }),
+      JSON.stringify({ ...saved, friends: [{ id: 'sara', name: '', publicKeyPem: 'x' }] }),
+      JSON.stringify({ ...saved, friends: undefined }),
+      JSON.stringify({ version: 2, keys: [] }),
     ]) {
       expect(decodeSavedKeyring(text)).toEqual(Option.none());
     }

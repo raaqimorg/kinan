@@ -1,0 +1,15 @@
+---
+import Page from '../layouts/Page.astro';
+import SendPanel from '../components/SendPanel.astro';
+---
+
+<Page
+  title="أرسل رسالة سرية | كنان"
+  description="اقفل رسالتك بمفتاح صديقك العام، فلا يفتحها غيره. تشفير RSA كله في متصفحك"
+>
+  <SendPanel />
+</Page>
+
+<script>
+  import '../scripts/send';
+</script>

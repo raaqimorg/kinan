@@ -32,3 +32,20 @@ export const fromPem = (label: PemLabel, text: string): Option.Option<Uint8Array
 
 export const isPkcs1PrivateKey = (text: string): boolean =>
   text.includes('-----BEGIN RSA PRIVATE KEY-----');
+
+export const isPkcs1PublicKey = (text: string): boolean =>
+  text.includes('-----BEGIN RSA PUBLIC KEY-----');
+
+export const hasPrivateKey = (text: string): boolean => text.includes('PRIVATE KEY-----');
+
+const BASE64_LINE = /^[A-Za-z0-9+/]+={0,2}$/u;
+
+export const findBase64 = (text: string): string => {
+  let longest = '';
+  let current = '';
+  for (const line of text.split('\n').map((part) => part.trim())) {
+    current = BASE64_LINE.test(line) ? current + line : '';
+    if (current.length > longest.length) longest = current;
+  }
+  return longest === '' ? text : longest;
+};

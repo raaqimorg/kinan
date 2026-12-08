@@ -1,0 +1,246 @@
+---
+import BackLink from './BackLink.astro';
+import CopyButton from './CopyButton.astro';
+import Icon from './Icon.astro';
+import ShareButton from './ShareButton.astro';
+import StatusLine from './StatusLine.astro';
+---
+
+<section class="panel" aria-labelledby="send-title" data-send-panel data-state="idle">
+  <BackLink />
+  <h2 id="send-title">أرسل رسالة سرية</h2>
+
+  <div class="step">
+    <div class="step-head">
+      <span class="step-number" aria-hidden="true">
+        ١
+      </span>
+      <label class="step-label" for="friend-select">
+        لمن؟
+      </label>
+      <button
+        type="button"
+        class="button button-text step-end"
+        disabled
+        data-busy-disable
+        data-remove-friend
+      >
+        احذف
+      </button>
+    </div>
+    <div class="select">
+      <select id="friend-select" disabled data-friend-select></select>
+      <Icon name="chevron-down" />
+    </div>
+    <details class="add-friend" data-add-friend>
+      <summary class="add-friend-summary">أضف صديقا</summary>
+      <form class="add-friend-form" data-friend-form>
+        <label class="step-label" for="friend-name">
+          اسمه
+        </label>
+        <div class="field">
+          <input
+            id="friend-name"
+            type="text"
+            maxlength="40"
+            autocomplete="off"
+            required
+            data-friend-name
+          />
+        </div>
+        <label class="step-label" for="friend-key">
+          مفتاحه العام
+        </label>
+        <div class="field">
+          <textarea
+            id="friend-key"
+            class="field-code"
+            dir="ltr"
+            lang="en"
+            translate="no"
+            rows="3"
+            spellcheck="false"
+            autocomplete="off"
+            autocapitalize="off"
+            placeholder="-----BEGIN PUBLIC KEY-----…"
+            required
+            aria-describedby="friend-note friend-status"
+            data-friend-key
+          ></textarea>
+        </div>
+        <p class="note" id="friend-note">
+          اطلب من صديقك أن يفتح كنان ويشارك معك مفتاحه العام، ثم الصقه هنا
+        </p>
+        <button type="submit" class="button button-block" disabled data-busy-disable>
+          احفظ صديقك
+          <Icon name="spinner" class="button-spinner" />
+        </button>
+        <StatusLine id="friend-status" lines={3} data-friend-status />
+      </form>
+    </details>
+  </div>
+
+  <form class="step" data-encrypt-form>
+    <div class="step-head">
+      <span class="step-number" aria-hidden="true">
+        ٢
+      </span>
+      <label class="step-label" for="message">
+        رسالتك
+      </label>
+    </div>
+    <div class="field">
+      <textarea
+        id="message"
+        rows="3"
+        autocomplete="off"
+        required
+        placeholder="اكتب سرا صغيرا، مثل: أنا من أكل آخر قطعة كنافة…"
+        aria-describedby="message-bytes encrypt-status"
+        data-message-field
+      ></textarea>
+      <div class="meter" aria-hidden="true">
+        <span class="meter-fill" data-message-meter></span>
+      </div>
+      <div class="field-foot">
+        <span id="message-bytes" data-message-bytes></span>
+        <Icon name="alert" class="count-alert" />
+      </div>
+    </div>
+    <button
+      type="submit"
+      class="button button-block"
+      data-fill="unlocked"
+      disabled
+      data-busy-disable
+    >
+      اقفل الرسالة
+      <Icon name="spinner" class="button-spinner" />
+    </button>
+    <StatusLine id="encrypt-status" tone="busy" text="لحظة، نجهز مفاتيحك…" data-encrypt-status />
+  </form>
+
+  <div class="step" data-sealed>
+    <div class="step-head">
+      <span class="step-number" aria-hidden="true">
+        ٣
+      </span>
+      <label class="step-label" for="sealed">
+        الرسالة المقفلة
+      </label>
+      <Icon name="lock" class="lock" />
+      <CopyButton target="sealed" label="انسخ الرسالة المقفلة" />
+    </div>
+    <div class="field field-readonly">
+      <textarea
+        id="sealed"
+        class="field-code"
+        dir="ltr"
+        lang="en"
+        translate="no"
+        rows="3"
+        readonly
+        spellcheck="false"
+        aria-describedby="share-message-status"
+        data-sealed-field
+      ></textarea>
+    </div>
+    <ShareButton target="sealed" kind="message" label="أرسلها لصديقك" fill="locked" />
+    <StatusLine id="share-message-status" data-share-message-status />
+    <span class="visually-hidden" role="status" data-announcer></span>
+  </div>
+</section>
+
+<style>
+  .add-friend {
+    border: 1px solid var(--color-separator);
+    border-radius: var(--radius-l);
+  }
+
+  .add-friend-summary {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--size-tap);
+    padding-inline: var(--space-4);
+    color: var(--color-accent-text);
+    font-weight: var(--weight-strong);
+    cursor: pointer;
+  }
+
+  .add-friend-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+    padding: 0 var(--space-3) var(--space-3);
+  }
+
+  .meter {
+    block-size: 2px;
+    background-color: var(--color-separator);
+  }
+
+  .meter-fill {
+    display: block;
+    inline-size: calc(var(--fill, 0) * 100%);
+    block-size: 100%;
+    background-color: var(--color-accent);
+  }
+
+  .meter-fill[data-over] {
+    background-color: var(--color-danger);
+  }
+
+  .field-foot {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-block-size: 2.25rem;
+    padding-inline: var(--space-4);
+    color: var(--color-text-secondary);
+    font-size: var(--text-footnote);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--leading-snug);
+  }
+
+  .field-foot [data-over] {
+    color: var(--color-danger);
+    font-weight: var(--weight-strong);
+  }
+
+  .count-alert {
+    color: var(--color-danger);
+    visibility: hidden;
+  }
+
+  .field-foot:has([data-over]) .count-alert {
+    visibility: visible;
+  }
+
+  .lock {
+    color: var(--color-text-secondary);
+  }
+
+  .lock :global(.shackle) {
+    transform: translateY(-4px);
+  }
+
+  [data-state='locked'] .lock {
+    color: var(--color-accent-text);
+  }
+
+  [data-state='locked'] .lock :global(.shackle) {
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lock :global(.shackle) {
+      transition: transform var(--duration-base) var(--ease-out);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .meter-fill {
+      background-color: Highlight;
+    }
+  }
+</style>

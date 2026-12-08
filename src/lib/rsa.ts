@@ -1,20 +1,31 @@
-import { Data, Effect, Option } from 'effect';
-import { base64ToBytes, bytesToBase64, fromPem, isPkcs1PrivateKey, toPem } from './pem';
+import { type Array as Arr, Data, Effect, Option } from 'effect';
+import {
+  base64ToBytes,
+  bytesToBase64,
+  fromPem,
+  hasPrivateKey,
+  isPkcs1PrivateKey,
+  isPkcs1PublicKey,
+  toPem,
+} from './pem';
 
 export const MODULUS_BITS = 2048;
 const PUBLIC_EXPONENT_BYTES = new Uint8Array([1, 0, 1]);
 const HASH_BYTES = 32;
 const ALGORITHM = { name: 'RSA-OAEP', hash: 'SHA-256' } as const;
 
-export type KeyPair = {
-  readonly privateKeyPem: string;
+export type PublicKey = {
   readonly publicKeyPem: string;
   readonly modulusBits: number;
-  readonly publicExponent: number;
   readonly maxMessageBytes: number;
 };
 
-export type KeyProblem = 'notPem' | 'pkcs1' | 'unreadable';
+export type KeyPair = PublicKey & {
+  readonly privateKeyPem: string;
+  readonly publicExponent: number;
+};
+
+export type KeyProblem = 'notPem' | 'pkcs1' | 'unreadable' | 'privateKey' | 'weak';
 
 export class InvalidKey extends Data.TaggedError('InvalidKey')<{
   readonly problem: KeyProblem;
@@ -117,8 +128,45 @@ export const importPrivateKeyPem = (text: string): Effect.Effect<KeyPair, Invali
       }).pipe(Effect.flatMap(pairFromPrivateKey)),
   });
 
-const importPublicKey = (pair: KeyPair): Effect.Effect<CryptoKey, InvalidKey> =>
-  Option.match(fromPem('PUBLIC KEY', pair.publicKeyPem), {
+const publicKeyProblem = (text: string): KeyProblem => {
+  if (hasPrivateKey(text)) return 'privateKey';
+  if (isPkcs1PublicKey(text)) return 'pkcs1';
+  return 'notPem';
+};
+
+export const importPublicKeyPem = (text: string): Effect.Effect<PublicKey, InvalidKey> =>
+  Option.match(fromPem('PUBLIC KEY', text), {
+    onNone: () => Effect.fail(new InvalidKey({ problem: publicKeyProblem(text) })),
+    onSome: (spki) =>
+      Effect.gen(function* () {
+        const publicKey = yield* Effect.tryPromise({
+          try: () => crypto.subtle.importKey('spki', spki, ALGORITHM, true, ['encrypt']),
+          catch: unreadableKey,
+        });
+        const jwk = yield* Effect.tryPromise({
+          try: () => crypto.subtle.exportKey('jwk', publicKey),
+          catch: unreadableKey,
+        });
+        const modulus = Option.flatMap(Option.fromNullishOr(jwk.n), base64UrlToBytes);
+        if (Option.isNone(modulus)) return yield* Effect.fail(unreadableKey());
+        const modulusBits = modulus.value.length * 8;
+        if (modulusBits < MODULUS_BITS) {
+          return yield* Effect.fail(new InvalidKey({ problem: 'weak' }));
+        }
+        const exported = yield* Effect.tryPromise({
+          try: () => crypto.subtle.exportKey('spki', publicKey),
+          catch: unreadableKey,
+        });
+        return {
+          publicKeyPem: toPem('PUBLIC KEY', new Uint8Array(exported)),
+          modulusBits,
+          maxMessageBytes: maxMessageBytesFor(modulusBits),
+        };
+      }),
+  });
+
+const importPublicKey = (recipient: PublicKey): Effect.Effect<CryptoKey, InvalidKey> =>
+  Option.match(fromPem('PUBLIC KEY', recipient.publicKeyPem), {
     onNone: () => Effect.fail(unreadableKey()),
     onSome: (spki) =>
       Effect.tryPromise({
@@ -138,17 +186,17 @@ const importPrivateKey = (pair: KeyPair): Effect.Effect<CryptoKey, InvalidKey> =
   });
 
 export const encrypt = (
-  pair: KeyPair,
+  recipient: PublicKey,
   message: string
 ): Effect.Effect<string, MessageTooLong | InvalidKey> =>
   Effect.gen(function* () {
     const plaintext = new TextEncoder().encode(message);
-    if (plaintext.length > pair.maxMessageBytes) {
+    if (plaintext.length > recipient.maxMessageBytes) {
       return yield* Effect.fail(
-        new MessageTooLong({ bytes: plaintext.length, maxBytes: pair.maxMessageBytes })
+        new MessageTooLong({ bytes: plaintext.length, maxBytes: recipient.maxMessageBytes })
       );
     }
-    const publicKey = yield* importPublicKey(pair);
+    const publicKey = yield* importPublicKey(recipient);
     const ciphertext = yield* Effect.tryPromise({
       try: () => crypto.subtle.encrypt(ALGORITHM, publicKey, plaintext),
       catch: unreadableKey,
@@ -175,3 +223,9 @@ export const decrypt = (
       catch: undecryptable,
     });
   });
+
+export const decryptWithAny = (
+  pairs: Arr.NonEmptyReadonlyArray<KeyPair>,
+  ciphertextBase64: string
+): Effect.Effect<string, InvalidCiphertext | InvalidKey> =>
+  Effect.firstSuccessOf(pairs.map((pair) => decrypt(pair, ciphertextBase64)));
