@@ -8,7 +8,7 @@
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
 </p>
 
-Open the page and it makes you an RSA key pair. Encrypt a message with the public key, decrypt it with the private key, and read how it works on the same page. It has no accounts, no tracking, and no third-party requests.
+Try it at [kinan.raaqim.org](https://kinan.raaqim.org). Open the page and it makes you an RSA key pair. Encrypt a message with the public key, decrypt it with the private key, and read how it works on the same page. It has no accounts, no tracking, and no third-party requests.
 
 Kinan is for learning. It keeps your private keys in this browser's local storage, in plain text, so you can see them. Do not put a real secret in it.
 
