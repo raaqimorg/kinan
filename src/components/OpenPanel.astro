@@ -69,7 +69,7 @@ import StatusLine from './StatusLine.astro';
   }
 
   .lock {
-    color: var(--color-accent-text);
+    color: var(--color-text);
   }
 
   .lock :global(.shackle) {
@@ -100,7 +100,7 @@ import StatusLine from './StatusLine.astro';
     max-block-size: calc(3lh + 2 * var(--space-3) + 2px);
     padding: var(--space-3) var(--space-4);
     border: 1px dashed var(--color-border);
-    border-radius: var(--radius-l);
+    border-radius: var(--radius-s);
     overflow: auto;
     transition:
       border-color var(--duration-fast) var(--ease-standard),
@@ -126,8 +126,8 @@ import StatusLine from './StatusLine.astro';
 
   .result[data-filled] {
     border-style: solid;
-    border-color: var(--color-success);
-    background-color: var(--color-surface);
+    border-color: color-mix(in srgb, var(--color-success) 35%, transparent);
+    background-color: var(--color-success-soft);
   }
 
   .result[data-filled] .result-hint {

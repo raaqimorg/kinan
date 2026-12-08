@@ -17,6 +17,7 @@ html:has(dialog[open]) {
 }
 
 body {
+  position: relative;
   margin: 0;
   background-color: var(--color-bg);
   color: var(--color-text);
@@ -25,6 +26,15 @@ body {
   font-weight: var(--weight-regular);
   font-synthesis-weight: none;
   line-height: var(--leading-body);
+}
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(60rem 40rem at 85% -10%, var(--color-glow), transparent 70%);
+  content: "";
+  pointer-events: none;
 }
 
 h1,
@@ -36,13 +46,14 @@ ol {
 
 h1,
 h2 {
+  font-family: var(--font-display);
   font-weight: var(--weight-strong);
-  line-height: var(--leading-tight);
+  line-height: var(--leading-display);
   text-wrap: balance;
 }
 
 h1 {
-  font-size: var(--text-title-large);
+  font-size: var(--text-display);
 }
 
 h2 {
@@ -71,12 +82,14 @@ textarea {
 }
 
 a {
-  color: var(--color-accent-text);
-  text-underline-offset: 0.25em;
+  color: var(--color-text);
+  text-decoration-color: var(--color-border-hover);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-focus);
+  outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
 
@@ -105,11 +118,21 @@ a {
   line-height: var(--leading-snug);
 }
 
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: var(--space-6);
+  border: 1px solid var(--color-separator);
+  border-radius: var(--radius-m);
+  background-color: var(--color-surface);
+}
+
 .button {
-  --button-bg: var(--color-accent-soft);
-  --button-bg-hover: color-mix(in srgb, var(--color-accent-text) 8%, var(--color-accent-soft));
-  --button-bg-active: color-mix(in srgb, var(--color-accent-text) 14%, var(--color-accent-soft));
-  --button-text: var(--color-accent-text);
+  --button-bg: var(--color-surface);
+  --button-bg-hover: var(--color-surface-sunken);
+  --button-bg-active: var(--color-accent-soft);
+  --button-text: var(--color-text);
+  --button-border: var(--color-border);
 
   position: relative;
   display: inline-flex;
@@ -118,8 +141,8 @@ a {
   gap: var(--space-2);
   min-block-size: var(--size-control);
   padding: var(--space-2) var(--space-6);
-  border: 1px solid transparent;
-  border-radius: var(--radius-full);
+  border: 1px solid var(--button-border);
+  border-radius: var(--radius-xs);
   background-color: var(--button-bg);
   color: var(--button-text);
   font-weight: var(--weight-strong);
@@ -139,6 +162,7 @@ a {
   --button-bg-hover: var(--color-accent-hover);
   --button-bg-active: var(--color-accent-active);
   --button-text: var(--color-on-accent);
+  --button-border: transparent;
   --button-forced-border: Highlight;
 }
 
@@ -146,6 +170,7 @@ a {
   --button-bg: transparent;
   --button-bg-hover: var(--color-accent-soft);
   --button-bg-active: var(--color-accent-soft);
+  --button-border: transparent;
 
   min-block-size: var(--size-tap);
   min-inline-size: var(--size-tap);
@@ -188,14 +213,14 @@ a {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-l);
+  border-radius: var(--radius-s);
   background-color: var(--color-surface);
   overflow: clip;
   transition: border-color var(--duration-fast) var(--ease-standard);
 }
 
 .field:has(:focus-visible) {
-  outline: 3px solid var(--color-focus);
+  outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
 
@@ -263,7 +288,7 @@ a {
   padding-block: var(--space-2);
   padding-inline: var(--space-4) var(--space-10);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-l);
+  border-radius: var(--radius-s);
   background-color: var(--color-surface);
   color: var(--color-text);
   text-overflow: ellipsis;
@@ -380,7 +405,12 @@ a {
 .panel {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-6);
+  gap: var(--space-8);
+}
+
+.panel > .step {
+  padding-block-start: var(--space-6);
+  border-block-start: 1px solid var(--color-separator);
 }
 
 .step {
@@ -404,8 +434,8 @@ a {
   inline-size: 1.625rem;
   block-size: 1.625rem;
   border-radius: var(--radius-full);
-  background-color: var(--color-accent-soft);
-  color: var(--color-accent-text);
+  background-color: var(--color-tint-blue);
+  color: var(--color-on-tint-blue);
   font-size: var(--text-footnote);
   font-weight: var(--weight-strong);
   line-height: 1;
@@ -425,6 +455,13 @@ a {
   }
 }
 
+@keyframes enter {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
 @keyframes pulse {
   to {
     opacity: 0.35;
@@ -438,7 +475,7 @@ a {
 
   .field:hover:not(:has([aria-invalid="true"])),
   .select select:hover {
-    border-color: var(--color-text-secondary);
+    border-color: var(--color-border-hover);
   }
 }
 

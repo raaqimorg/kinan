@@ -3,7 +3,16 @@ import type { HTMLAttributes } from 'astro/types';
 
 type Props = HTMLAttributes<'svg'> & {
   name:
-    'key' | 'lock' | 'share' | 'chevron-forward' | 'chevron-down' | 'check' | 'alert' | 'spinner';
+    | 'key'
+    | 'lock'
+    | 'share'
+    | 'chevron-forward'
+    | 'chevron-down'
+    | 'plus'
+    | 'minus'
+    | 'check'
+    | 'alert'
+    | 'spinner';
 };
 
 const { name, class: className, ...attributes } = Astro.props;
@@ -16,7 +25,7 @@ const { name, class: className, ...attributes } = Astro.props;
   height="20"
   fill="none"
   stroke="currentColor"
-  stroke-width="1.75"
+  stroke-width="2"
   stroke-linecap="round"
   stroke-linejoin="round"
   aria-hidden="true"
@@ -43,6 +52,8 @@ const { name, class: className, ...attributes } = Astro.props;
   )}
   {name === 'chevron-forward' && <path d="M9 6l6 6-6 6" />}
   {name === 'chevron-down' && <path d="M6 9l6 6 6-6" />}
+  {name === 'plus' && <path d="M12 5v14M5 12h14" />}
+  {name === 'minus' && <path d="M5 12h14" />}
   {name === 'check' && (
     <Fragment>
       <circle cx="12" cy="12" r="9" />

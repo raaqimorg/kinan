@@ -33,7 +33,11 @@ import StatusLine from './StatusLine.astro';
       <Icon name="chevron-down" />
     </div>
     <details class="add-friend" data-add-friend>
-      <summary class="add-friend-summary">أضف صديقا</summary>
+      <summary class="add-friend-summary">
+        أضف صديقا
+        <Icon name="plus" class="add-friend-plus" />
+        <Icon name="minus" class="add-friend-minus" />
+      </summary>
       <form class="add-friend-form" data-friend-form>
         <label class="step-label" for="friend-name">
           اسمه
@@ -152,26 +156,31 @@ import StatusLine from './StatusLine.astro';
 </section>
 
 <style>
-  .add-friend {
-    border: 1px solid var(--color-separator);
-    border-radius: var(--radius-l);
-  }
-
   .add-friend-summary {
     display: flex;
     align-items: center;
-    min-block-size: var(--size-tap);
-    padding-inline: var(--space-4);
-    color: var(--color-accent-text);
+    justify-content: space-between;
+    min-block-size: var(--size-row);
+    padding-inline: var(--space-4) var(--space-3);
     font-weight: var(--weight-strong);
+    list-style: none;
     cursor: pointer;
+  }
+
+  .add-friend-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .add-friend[open] .add-friend-plus,
+  .add-friend:not([open]) .add-friend-minus {
+    display: none;
   }
 
   .add-friend-form {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-2);
-    padding: 0 var(--space-3) var(--space-3);
+    padding-block-end: var(--space-5);
   }
 
   .meter {
@@ -225,7 +234,7 @@ import StatusLine from './StatusLine.astro';
   }
 
   [data-state='locked'] .lock {
-    color: var(--color-accent-text);
+    color: var(--color-text);
   }
 
   [data-state='locked'] .lock :global(.shackle) {

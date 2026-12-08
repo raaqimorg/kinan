@@ -5,7 +5,7 @@ import ShareButton from './ShareButton.astro';
 import StatusLine from './StatusLine.astro';
 ---
 
-<section class="mine" aria-labelledby="mine-title">
+<section class="mine card" aria-labelledby="mine-title">
   <div class="step">
     <div class="step-head">
       <h2 id="mine-title" class="mine-title">
@@ -30,12 +30,10 @@ import StatusLine from './StatusLine.astro';
 
 <style>
   .mine {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-4);
+    gap: var(--space-6);
   }
 
   .mine-title {
-    font-size: var(--text-body);
+    font-size: var(--text-headline);
   }
 </style>

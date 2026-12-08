@@ -35,17 +35,40 @@ const imageAlt = 'جرب تشفير RSA في متصفحك | كنان';
     <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <Font cssVariable="--font-plex" preload />
+    <Font cssVariable="--font-markazi" preload />
     <Font cssVariable="--font-cascadia" preload />
-    <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0b0b0f" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#191918" media="(prefers-color-scheme: dark)" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
     <div class="page">
       <header class="masthead">
-        <h1>كنان</h1>
-        <p>رسائل سرية بينك وبين صديقك. مفتاح يقفل، ومفتاح يفتح</p>
+        <div class="masthead-text">
+          <p class="tag">تجربة تعليمية في متصفحك</p>
+          <h1>كنان</h1>
+          <p class="tagline">رسائل سرية بينك وبين صديقك. مفتاح يقفل، ومفتاح يفتح</p>
+        </div>
+        <svg
+          class="sketch"
+          viewBox="0 0 120 120"
+          width="120"
+          height="120"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.25"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle class="sketch-spot" cx="78" cy="44" r="30" stroke="none" />
+          <path d="M40 58V44a20 20 0 0 1 40 0v14" />
+          <path d="M43 44c1-10 8-17 17-17.5" opacity="0.35" />
+          <path d="M28 58.5c21-1.5 43-1 64 0 1.5 9 1.5 25 0 37-21 1.5-43 1-64 0-1.2-12-1.2-27 0-37z" />
+          <circle cx="60" cy="73" r="5" />
+          <path d="M60 78v8" />
+        </svg>
       </header>
       <noscript>
         <p class="no-script">
@@ -70,17 +93,55 @@ const imageAlt = 'جرب تشفير RSA في متصفحك | كنان';
   .page {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-8);
+    gap: var(--size-section);
     max-inline-size: var(--size-measure);
     margin-inline: auto;
-    padding-top: max(var(--space-6), env(safe-area-inset-top));
+    padding-top: max(var(--space-10), env(safe-area-inset-top));
     padding-right: max(var(--size-gutter), env(safe-area-inset-right));
-    padding-bottom: max(var(--space-10), env(safe-area-inset-bottom));
+    padding-bottom: max(var(--space-16), env(safe-area-inset-bottom));
     padding-left: max(var(--size-gutter), env(safe-area-inset-left));
   }
 
-  .masthead p {
+  .masthead {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-block-end: var(--space-8);
+    border-block-end: 1px solid var(--color-separator);
+  }
+
+  .masthead-text {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-3);
+  }
+
+  .tag {
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-full);
+    background-color: var(--color-tint-yellow);
+    color: var(--color-on-tint-yellow);
+    font-size: var(--text-footnote);
+    font-weight: var(--weight-strong);
+    line-height: var(--leading-snug);
+  }
+
+  .tagline {
+    max-inline-size: 22em;
     color: var(--color-text-secondary);
+    text-wrap: pretty;
+  }
+
+  .sketch {
+    flex: none;
+    inline-size: 6rem;
+    block-size: 6rem;
+    color: var(--color-text);
+  }
+
+  .sketch-spot {
+    fill: var(--color-tint-yellow);
   }
 
   .tool,
@@ -90,11 +151,11 @@ const imageAlt = 'جرب تشفير RSA في متصفحك | كنان';
   }
 
   .tool {
-    gap: var(--space-8);
+    gap: var(--space-12);
   }
 
   .side {
-    gap: var(--space-2);
+    gap: var(--space-4);
   }
 
   .no-script {
@@ -103,7 +164,7 @@ const imageAlt = 'جرب تشفير RSA في متصفحك | كنان';
     gap: var(--space-2);
     padding: var(--space-4);
     border: 1px solid var(--color-danger);
-    border-radius: var(--radius-l);
+    border-radius: var(--radius-m);
     background-color: var(--color-surface);
     color: var(--color-danger);
   }
@@ -122,6 +183,33 @@ const imageAlt = 'جرب تشفير RSA في متصفحك | كنان';
     min-block-size: var(--size-tap);
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    .masthead,
+    .tool > :global(:not(dialog)),
+    .side {
+      animation: enter var(--duration-enter) var(--ease-out) both;
+      animation-delay: calc(var(--index, 0) * var(--delay-stagger));
+    }
+
+    .tool > :global(:nth-child(1)) {
+      --index: 1;
+    }
+
+    .tool > :global(:nth-child(2)) {
+      --index: 2;
+    }
+
+    .side {
+      --index: 3;
+    }
+  }
+
+  @media (max-width: 22rem) {
+    .sketch {
+      display: none;
+    }
+  }
+
   @media (scripting: none) {
     .tool {
       display: none;
@@ -130,10 +218,15 @@ const imageAlt = 'جرب تشفير RSA في متصفحك | كنان';
 
   @media (min-width: 64rem) {
     .page {
-      grid-template-columns: minmax(0, 35rem) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 36rem) minmax(0, 1fr);
       align-items: start;
-      column-gap: var(--space-12);
+      column-gap: var(--space-16);
       max-inline-size: var(--size-measure-wide);
+    }
+
+    .sketch {
+      inline-size: 7.5rem;
+      block-size: 7.5rem;
     }
 
     .masthead {
@@ -142,7 +235,7 @@ const imageAlt = 'جرب تشفير RSA في متصفحك | كنان';
 
     .side {
       position: sticky;
-      inset-block-start: var(--space-6);
+      inset-block-start: var(--space-10);
     }
   }
 </style>
