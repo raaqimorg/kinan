@@ -1,4 +1,3 @@
-const ARABIC_INDIC_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+const arabicDigits = new Intl.NumberFormat('ar', { numberingSystem: 'arab', useGrouping: false });
 
-export const toArabicDigits = (n: number): string =>
-  String(n).replaceAll(/\d/gu, (digit) => ARABIC_INDIC_DIGITS.charAt(Number(digit)));
+export const toArabicDigits = (n: number): string => arabicDigits.format(n);

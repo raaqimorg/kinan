@@ -306,6 +306,7 @@ const start = Effect.gen(function* () {
       Effect.match({
         onFailure: (error) => {
           pasteStatus.show(invalidKeyMessage(error), 'bad');
+          pasteField.focus();
         },
         onSuccess: (text) => {
           pasteStatus.show(text, 'good');
@@ -334,6 +335,7 @@ const start = Effect.gen(function* () {
         onFailure: (error) => {
           setInvalid(messageField, true);
           encryptStatus.show(encryptErrorMessage(error), 'bad');
+          messageField.focus();
         },
         onSuccess: (ciphertext) => {
           ciphertextField.value = ciphertext;
@@ -361,6 +363,7 @@ const start = Effect.gen(function* () {
           setState('locked');
           encryptStatus.clear();
           decryptStatus.show(decryptErrorMessage(error), 'bad');
+          ciphertextField.focus();
         },
         onSuccess: (plaintext) => {
           setInvalid(ciphertextField, false);

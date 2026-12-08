@@ -51,5 +51,23 @@ export default defineConfig({
         ],
       },
     },
+    {
+      provider: fontProviders.local(),
+      name: 'Cascadia Mono',
+      cssVariable: '--font-cascadia',
+      fallbacks: ['ui-monospace', 'monospace'],
+      optimizedFallbacks: false,
+      options: {
+        variants: [
+          {
+            src: ['@fontsource/cascadia-mono/files/cascadia-mono-latin-400-normal.woff2'],
+            weight: 400,
+            style: 'normal',
+            display: 'optional',
+            unicodeRange: [LATIN_RANGE],
+          },
+        ],
+      },
+    },
   ],
 });

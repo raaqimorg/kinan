@@ -5,7 +5,9 @@ import StatusLine from './StatusLine.astro';
 ---
 
 <section class="panel" aria-labelledby="message-title" data-message-panel data-state="idle">
-  <h2 id="message-title">جرب</h2>
+  <h2 id="message-title" class="visually-hidden">
+    جرب
+  </h2>
 
   <form class="step" data-encrypt-form>
     <div class="step-head">
@@ -19,9 +21,10 @@ import StatusLine from './StatusLine.astro';
     <div class="field">
       <textarea
         id="message"
-        rows="4"
+        rows="3"
+        autocomplete="off"
         required
-        placeholder="اكتب سرا صغيرا، مثل: أنا من أكل آخر قطعة كنافة"
+        placeholder="اكتب سرا صغيرا، مثل: أنا من أكل آخر قطعة كنافة…"
         aria-describedby="message-bytes encrypt-status"
         data-message-field
       ></textarea>
@@ -43,7 +46,7 @@ import StatusLine from './StatusLine.astro';
       شفر بالمفتاح العام
       <Icon name="spinner" class="button-spinner" />
     </button>
-    <StatusLine id="encrypt-status" tone="busy" text="لحظة، نجهز مفاتيحك" data-encrypt-status />
+    <StatusLine id="encrypt-status" tone="busy" text="لحظة، نجهز مفاتيحك…" data-encrypt-status />
   </form>
 
   <form class="step" data-decrypt-form>
@@ -64,7 +67,7 @@ import StatusLine from './StatusLine.astro';
         dir="ltr"
         lang="en"
         translate="no"
-        rows="5"
+        rows="3"
         spellcheck="false"
         autocomplete="off"
         autocapitalize="off"
@@ -102,7 +105,7 @@ import StatusLine from './StatusLine.astro';
   .panel {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-4);
+    gap: var(--space-6);
   }
 
   .meter {
@@ -175,8 +178,8 @@ import StatusLine from './StatusLine.astro';
   .result {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    min-block-size: calc(4lh + 2 * var(--space-3) + 2px);
-    max-block-size: calc(4lh + 2 * var(--space-3) + 2px);
+    min-block-size: calc(3lh + 2 * var(--space-3) + 2px);
+    max-block-size: calc(3lh + 2 * var(--space-3) + 2px);
     padding: var(--space-3) var(--space-4);
     border: 1px dashed var(--color-border);
     border-radius: var(--radius-l);

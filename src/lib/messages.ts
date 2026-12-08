@@ -12,8 +12,8 @@ export const byteCount = (bytes: number, maxBytes: number): string =>
 
 export const STATUS = {
   insecure: 'التشفير لا يعمل إلا في صفحة آمنة. افتح كنان عبر https أو localhost',
-  generateFailed: 'لم يستطع هذا المتصفح صنع مفتاح',
-  generating: 'نبحث عن عددين أوليين كبيرين',
+  generateFailed: 'لم يستطع هذا المتصفح صنع مفتاح. جرب متصفحا حديثا',
+  generating: 'نبحث عن عددين أوليين كبيرين…',
   generated: 'مفتاحك الجديد جاهز',
   added: 'أضفنا مفتاحك واخترناه',
   known: 'هذا المفتاح عندك من قبل، فاخترناه',
@@ -43,8 +43,8 @@ export const decryptErrorMessage = (error: InvalidCiphertext | InvalidKey): stri
   if (error instanceof InvalidKey) return invalidKeyMessage(error);
   switch (error.problem) {
     case 'notBase64':
-      return 'هذا ليس نصا مشفرا. النص المشفر يكون بصيغة Base64';
+      return 'هذا ليس نصا مشفرا. الصقه كما نسخته، بصيغة Base64';
     case 'undecryptable':
-      return 'لم ينفتح القفل. الرسالة مشفرة بمفتاح آخر، أو أن أحدا عبث بالنص المشفر';
+      return 'لم ينفتح القفل. اختر المفتاح الذي شفرها، أو تأكد أن النص كامل';
   }
 };

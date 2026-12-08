@@ -38,6 +38,7 @@ h1,
 h2 {
   font-weight: var(--weight-strong);
   line-height: var(--leading-tight);
+  text-wrap: balance;
 }
 
 h1 {
@@ -66,6 +67,7 @@ button,
 select,
 textarea {
   touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 a {
@@ -188,7 +190,6 @@ a {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-l);
   background-color: var(--color-surface);
-  box-shadow: var(--shadow-card);
   overflow: clip;
   transition: border-color var(--duration-fast) var(--ease-standard);
 }
@@ -259,7 +260,7 @@ a {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-l);
   background-color: var(--color-surface);
-  box-shadow: var(--shadow-card);
+  color: var(--color-text);
   text-overflow: ellipsis;
   cursor: pointer;
   appearance: none;

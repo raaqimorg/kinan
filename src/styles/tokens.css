@@ -22,7 +22,7 @@
   --color-backdrop: rgb(0 0 0 / 0.45);
 
   --font-ui: var(--font-plex);
-  --font-code: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-code: var(--font-cascadia);
 
   --text-title-large: 2rem;
   --text-title: 1.375rem;
@@ -61,7 +61,6 @@
   --radius-xl: 1.5rem;
   --radius-full: 999px;
 
-  --shadow-card: 0 1px 2px light-dark(rgb(23 23 28 / 0.05), transparent);
   --shadow-overlay: 0 -12px 48px rgb(0 0 0 / 0.22);
 
   --duration-fast: 120ms;

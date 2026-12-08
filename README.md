@@ -54,7 +54,7 @@ Read [CONTRIBUTING.md](.github/CONTRIBUTING.md). An AI agent follows [AGENTS.md]
 
 ## License
 
-The code is under the [MIT License](LICENSE). IBM Plex Sans Arabic is under the SIL Open Font License 1.1.
+The code is under the [MIT License](LICENSE). IBM Plex Sans Arabic and Cascadia Mono are under the SIL Open Font License 1.1.
 
 <br>
 
