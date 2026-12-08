@@ -10,6 +10,7 @@ const plexFile = (subset: 'arabic' | 'latin', weight: 400 | 600): string =>
   `@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-${subset}-${weight}-normal.woff2`;
 
 export default defineConfig({
+  site: 'https://kinan.raaqim.org',
   output: 'static',
   fonts: [
     {
