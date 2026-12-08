@@ -1,0 +1,34 @@
+---
+type Props = {
+  target: string;
+  label: string;
+};
+
+const { target, label } = Astro.props;
+---
+
+<button
+  type="button"
+  class="button button-text step-end copy"
+  aria-label={label}
+  data-copy={target}
+>
+  <span class="copy-idle">انسخ</span>
+  <span class="copy-done">تم النسخ</span>
+</button>
+
+<style>
+  .copy {
+    display: inline-grid;
+    place-items: center;
+  }
+
+  .copy > span {
+    grid-area: 1 / 1;
+  }
+
+  .copy:not([data-copied]) .copy-done,
+  .copy[data-copied] .copy-idle {
+    visibility: hidden;
+  }
+</style>

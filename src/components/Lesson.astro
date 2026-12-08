@@ -1,18 +1,59 @@
-<details class="fold lesson">
-  <summary>كيف يعمل RSA؟</summary>
-  <ol>
+<aside class="lesson" aria-labelledby="lesson-title">
+  <h2 id="lesson-title">كيف يعمل RSA؟</h2>
+  <ol class="lesson-card" role="list">
     <li>
-      المفتاح العام يقفل والمفتاح الخاص يفتح، ولا يصل أحد إلى الخاص من العام إلا إذا حلل عددا من ٦١٧
-      رقما إلى عددين أوليين
+      <span class="step-number" aria-hidden="true">
+        ١
+      </span>
+      <span>
+        المفتاح العام يقفل والمفتاح الخاص يفتح، ولا يصل أحد إلى الخاص من العام إلا إذا حلل عددا من
+        ٦١٧ رقما إلى عددين أوليين
+      </span>
     </li>
     <li>
-      تضاف إلى الرسالة حشوة عشوائية (OAEP) قبل التشفير، فيتغير النص المشفر كل مرة. شفر الرسالة نفسها
-      مرتين وقارن
+      <span class="step-number" aria-hidden="true">
+        ٢
+      </span>
+      <span>
+        تضاف إلى الرسالة حشوة عشوائية (OAEP) قبل التشفير، فيتغير النص المشفر كل مرة. شفر الرسالة
+        نفسها مرتين وقارن
+      </span>
     </li>
     <li>
-      الحد ١٩٠ بايت، والحرف العربي بايتان، لذلك تشفر التطبيقات رسائلها بمفتاح AES وتستعمل RSA لتشفير
-      ذلك المفتاح وحده
+      <span class="step-number" aria-hidden="true">
+        ٣
+      </span>
+      <span>
+        الحد ١٩٠ بايت، والحرف العربي بايتان، لذلك تشفر التطبيقات رسائلها بمفتاح AES وتستعمل RSA
+        لتشفير ذلك المفتاح وحده
+      </span>
     </li>
   </ol>
-</details>
-<p class="note">مفاتيحك محفوظة في هذا المتصفح فقط، فلا تضع هنا سرا حقيقيا</p>
+</aside>
+
+<style>
+  .lesson {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .lesson-card {
+    border: 1px solid var(--color-separator);
+    border-radius: var(--radius-l);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-card);
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-3);
+    padding: var(--space-4);
+    text-wrap: pretty;
+  }
+
+  li + li {
+    border-block-start: 1px solid var(--color-separator);
+  }
+</style>

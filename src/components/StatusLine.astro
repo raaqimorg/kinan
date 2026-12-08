@@ -1,0 +1,26 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+
+type Props = HTMLAttributes<'p'> & {
+  lines?: 2 | 3;
+  tone?: 'good' | 'bad' | 'busy';
+  text?: string;
+};
+
+const { lines = 2, tone, text, ...attributes } = Astro.props;
+---
+
+<p
+  class:list={['status', { 'status-tall': lines === 3 }]}
+  role="status"
+  data-tone={tone}
+  {...attributes}
+>
+  <Icon name="check" />
+  <Icon name="alert" />
+  <Icon name="spinner" />
+  <span class="status-text" data-status-text>
+    {text}
+  </span>
+</p>

@@ -14,11 +14,11 @@ Kinan is for learning. It keeps your private keys in this browser's local storag
 
 ## What it does
 
-- **A key pair on the first visit**: RSA-OAEP, 2048 bits, public exponent 65537, with SHA-256. The page keeps both keys, in PEM, in a fold, each with a copy button.
-- **A list of keys**: generate another key, or paste a private key you already have (PKCS #8 PEM, `BEGIN PRIVATE KEY`). The page saves every key, and you pick the one to use from a list. A pasted key that is already on the list is selected, not added twice.
-- **Encrypt** with the chosen key's public key, and a pixel padlock snaps shut. A counter shows the message's length in bytes against the key's limit (190 bytes for 2048 bits), because RSA counts bytes, not letters, and an Arabic letter takes two.
-- **Decrypt** with the chosen key's private key, and the padlock pops open. Encrypting fills the decrypt field for you, and you can paste any ciphertext there. A ciphertext from another key, or one someone changed, fails with a clear message.
-- **How RSA works**, in three short points folded in the footer: why the public key cannot reveal the private one, the OAEP padding that makes each ciphertext different, and the length limit with why real apps encrypt an AES key with RSA instead of the message.
+- **A key pair on the first visit**: RSA-OAEP, 2048 bits, public exponent 65537, with SHA-256. A key row at the top names the key in use and opens the key sheet, which shows both keys in PEM, each with a copy button.
+- **A list of keys**: in the key sheet, generate another key, or paste a private key you already have (PKCS #8 PEM, `BEGIN PRIVATE KEY`). The page saves every key, and you pick the one to use from a list. A pasted key that is already on the list is selected, not added twice.
+- **Encrypt** with the chosen key's public key: the button names its key, and a padlock closes. A counter shows the message's length in bytes against the key's limit (190 bytes for 2048 bits), because RSA counts bytes, not letters, and an Arabic letter takes two.
+- **Decrypt** with the chosen key's private key: the button names its key, and the padlock opens. Encrypting fills the decrypt field for you, and you can paste any ciphertext there. A ciphertext from another key, or one someone changed, fails with a clear message.
+- **How RSA works**, in three short points under the tool, and beside it on a wide screen: why the public key cannot reveal the private one, the OAEP padding that makes each ciphertext different, and the length limit with why real apps encrypt an AES key with RSA instead of the message.
 - **Errors in plain Arabic**: a key that is not PEM, a PKCS #1 key (with the `openssl` command that converts it), a message that is too long, a ciphertext that is not base64.
 
 ## How it works
@@ -54,7 +54,7 @@ Read [CONTRIBUTING.md](.github/CONTRIBUTING.md). An AI agent follows [AGENTS.md]
 
 ## License
 
-The code is under the [MIT License](LICENSE). IBM Plex Sans Arabic and Handjet are under the SIL Open Font License 1.1.
+The code is under the [MIT License](LICENSE). IBM Plex Sans Arabic is under the SIL Open Font License 1.1.
 
 <br>
 
